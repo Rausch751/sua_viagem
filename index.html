@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boa viagem, Buby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="cena" aria-label="Paisagens com arquitetura e patinhos"></canvas>
+
+  <div class="abertura" id="abertura">
+    <div class="bilhete">
+      <div class="topo">✈️ Cartão de embarque</div>
+      <div class="trajeto"><b>Daqui</b><span><i>✈</i></span><b>São Paulo</b></div>
+      <dl>
+        <div><dt>Passageira</dt><dd>Buby 🐥</dd></div>
+        <div><dt>Data</dt><dd>15 → 16 dez</dd></div>
+        <div class="larga"><dt>Motivo</dt><dd>Aproveitar o fim de ano e abraçar a família</dd></div>
+        <div class="larga"><dt>Bagagem</dt><dd>Um ano inteiro de esforço, que merece descanso</dd></div>
+      </dl>
+      <div class="canhoto">
+        <button type="button" id="embarcar">Embarcar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legenda" id="legenda"></div>
+  <button type="button" class="botao som" id="som" aria-label="Tocar música">🎵</button>
+  <div class="frase" id="frase" aria-live="polite"></div>
+  <div class="dica" id="dica"></div>
+  <button type="button" class="bilhetinho" id="bilhetinho"><span id="textoBilhete"></span><small>toque para guardar</small></button>
+  <button type="button" class="botao escrever" id="escrever">✍️ escrever meu desejo</button>
+  <button type="button" class="botao entrar" id="entrar">🔑 Abrir a porta</button>
+  <form class="caixa-desejo" id="caixaDesejo" autocomplete="off">
+    <label for="meuDesejo">Qual é o seu desejo para o ano novo?</label>
+    <input id="meuDesejo" maxlength="32" placeholder="escreva aqui">
+    <div><button type="button" class="botao" id="cancelarDesejo">agora não</button> <button type="submit" class="botao forte">soltar a lanterna 🏮</button></div>
+  </form>
+  <div class="premio" id="premio" aria-live="polite"></div>
+  <div class="recado" id="recado" aria-live="polite"></div>
+
+  <button type="button" class="envelope" id="envelope">
+    <span class="carta" aria-hidden="true"><span class="selo">🦆</span></span>
+    <span id="chamada">Você recebeu um recado de Natal</span>
+    <em>de alguém que reconhece seu esforço e te admira</em>
+    <small>toque para abrir</small>
+  </button>
+
+  <div class="adeus" id="adeus" aria-live="polite">
+    <h2>Boa viagem, Buby</h2>
+    <p>Vai com Deus e aproveita cada momento.<br>Você merece.</p>
+  </div>
+
+  <div class="cartao" id="cartao">
+    <h1>Para você, Buby</h1>
+    <p>Não acompanhei a maior parte do seu ano e, sinceramente, nem imaginava que hoje estaria aqui, preparando isto para você.</p>
+    <p>Mas, pelas nossas conversas, deu para perceber o quanto você se dedicou, mesmo nos dias cansativos. Isso é incrível, inspira de verdade, e merece ser reconhecido: parabéns por cada passo.</p>
+    <p>Que bom poder estar por perto agora e ver você chegando a esse descanso. Gosto muito de você e admiro demais a pessoa que você é.</p>
+    <p>Então descanse sem culpa, mate a saudade e aproveite a sua família. Que o seu Natal seja quentinho, a virada seja especial e o Ano Novo comece cheio de momentos bonitos. 🦆</p>
+    <p>E, antes de você ir, peço que Deus abençoe a sua viagem. Que tudo ocorra bem, na ida e na volta, e que você se divirta bastante e aproveite muito. 🙏</p>
+    <div class="pontos" id="pontos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button type="button" class="botao" id="continuar">continuar</button>
+    <button type="button" class="botao" id="fechar">Boa viagem ✈️</button>
+  </div>
+
+  <nav class="rota" id="rota" aria-label="Rota da viagem">
+    <button type="button" class="seta" id="antes" aria-label="Paisagem anterior">‹</button>
+    <div class="paradas">
+      <div class="trilho"></div>
+      <span class="aviaozinho" id="aviaozinho">✈️</span>
+      <button type="button" data-c="0"><i>🌊</i>Mar</button>
+      <button type="button" data-c="2"><i>🌙</i>Noite</button>
+      <button type="button" data-c="1"><i>🏙️</i>Cidade</button>
+      <button type="button" data-c="3"><i>🎄</i>Recado</button>
+    </div>
+    <button type="button" class="seta" id="depois" aria-label="Próxima paisagem">›</button>
+  </nav>
+  <button type="button" class="botao mala" id="mala" aria-label="Abrir a mala">🧳</button>
+  <button type="button" class="botao reler" id="reler">💌 rever o recado</button>
+
+  <audio id="musica" src="musica.mp3" loop playsinline preload="auto"></audio>
+  <script src="script.js" onerror="document.getElementById('embarcar').textContent = 'Faltou o arquivo script.js'"></script>
+</body>
+</html>
